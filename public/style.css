@@ -35,6 +35,17 @@ p {
 }
 
 
+.kilivariaType {
+  position: relative;
+  max-height: 15vh;
+  max-width: 80vw;
+  left: 50%;
+  transform: translateX(-50%);
+  image-rendering: crisp-edges;
+  margin-top: 4vw;
+  animation: titleDrop 1.2s cubic-bezier(0, 1, 0, 1);
+}
+
 .backgroundImg {
   position: fixed;
   margin: 0;
@@ -46,8 +57,20 @@ p {
   transform: translateX(-50%);
   z-index: -100;
   overflow: hidden;
-  filter:  brightness(0.6);
-  animation: bgBlur 1.2s cubic-bezier(0,1,1,1);
+  filter: brightness(0.6);
+  animation: bgBlur 1.2s cubic-bezier(0, 1, 1, 1);
+}
+
+.animWiden {
+  animation: widen 1.2s cubic-bezier(0, 1, 0, 1);
+}
+
+.animDropIn {
+  animation: dropIn 0.6s cubic-bezier(0, 1, 0, 1);
+}
+
+.perspective {
+    perspective: 100vw;
 }
 
 .mc-ui {
@@ -56,11 +79,13 @@ p {
   padding: 10px 10px 10px 10px;
   margin: 4px;
 }
+
 .mc-ui h1 {
   text-shadow: none;
   color: #353535;
   margin-bottom: -14px;
 }
+
 .mc-ui p {
   text-shadow: none;
   color: #353535;
@@ -85,15 +110,17 @@ p {
   width: 40px;
 }
 
-.mc-icon img{
-  height: 50px; margin-left: -5px; margin-top: -4px;
+.mc-icon img {
+  height: 50px;
+  margin-left: -5px;
+  margin-top: -4px;
 }
 
 .mc-icon:hover {
   border-image: url(images/assets/ui/mc-btn-active.png) 4 4 7 4 fill / 4px 4px 7px 4px;
 }
 
-.mc-icon:hover img{
+.mc-icon:hover img {
   filter: brightness(1.1);
 }
 
@@ -123,16 +150,56 @@ p {
 }
 
 .leviAnim {
-  animation: leviAnim 3s cubic-bezier(0.5,0,0,0.5) infinite;
+  animation: leviAnim 3s cubic-bezier(0.5, 0, 0, 0.5) infinite;
 }
 
 @keyframes leviAnim {
-  0% {color: #faf}
-  50% {color: #fff}
-  100% {color: #faf}
+  0% {
+    color: #faf
+  }
+
+  50% {
+    color: #fff
+  }
+
+  100% {
+    color: #faf
+  }
 }
 
 @keyframes bgBlur {
-  0% {filter: blur(10px) brightness(0.6)}
-  100% {filter: blur(0px) brightness(0.6);}
+  0% {
+    filter: blur(10px) brightness(0.6)
+  }
+
+  100% {
+    filter: blur(0px) brightness(0.6);
+  }
+}
+
+@keyframes titleDrop {
+  0% {
+    transform: translateY(100%) translateX(-50%) scale(0.8);
+  }
+  100% {
+    transform: translateY(0%) translateX(-50%);
+  }
+}
+
+@keyframes widen {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes dropIn {
+  0% {
+    transform: translateY(20%) rotateX(90deg);
+  }
+  100% {
+    transform: translateY(0%) rotateX(0deg);
+  }
 }
