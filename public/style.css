@@ -10,6 +10,7 @@
 body {
   background-color: #000000;
   text-decoration: none;
+  animation: gay 1s linear;
 }
 
 h1 {
@@ -61,6 +62,14 @@ p {
   animation: bgBlur 1.2s cubic-bezier(0, 1, 1, 1);
 }
 
+.backButton {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  cursor: pointer;
+  z-index: 100;
+}
+
 .animWiden {
   animation: widen 1.2s cubic-bezier(0, 1, 0, 1);
 }
@@ -71,6 +80,12 @@ p {
 
 .perspective {
     perspective: 100vw;
+}
+
+.map {
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  image-rendering: pixelated;
 }
 
 .mc-ui {
@@ -201,5 +216,159 @@ p {
   }
   100% {
     transform: translateY(0%) rotateX(0deg);
+  }
+}
+
+/*absolutely USELESS tweenslop*/
+/*oh no its going to be div soup*/
+
+.tweenContainer {
+  overflow: hidden;
+  pointer-events: none !important;
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  bottom: 0;
+  left: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.tweenImage {
+  position: fixed;
+  bottom: 0;
+  width: 200px;
+  height: auto;
+}
+
+/*actual slop (but not ai slop! just slop slop)*/
+
+.tweenLeftRight {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  animation: tweenLeftRight 8s cubic-bezier(.33,2,.71,-1.42) infinite;
+}
+
+
+@keyframes tweenLeftRight {
+  0% {
+    transform: translateX(0vw);
+  }
+  50% {
+    transform: translateX(calc(100vw - 100%));
+  }
+  100% {
+    transform: translateX(0vw);
+  }
+}
+
+.tweenJump {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  animation: tweenJump 1.4s cubic-bezier(.5,0,0.5,1) infinite;
+}
+
+
+@keyframes tweenJump {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-200px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+.tweenSquish {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  animation: tweenSquish 0.8s cubic-bezier(.5,0,0.5,1) infinite;
+}
+
+
+@keyframes tweenSquish {
+  0% {
+    transform: scaleX(0.75) scaleY(1.5) translateY(0%);
+  }
+  50% {
+    transform: scaleX(1.5) scaleY(0.75) translateY(100%);
+  }
+  100% {
+    transform: scaleX(0.75) scaleY(1.5) translateY(0%);
+  }
+}
+
+
+.tweenFlipContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  perspective: 100vh;
+}
+
+.tweenFlip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  animation: tweenFlip 1.8s linear infinite;
+}
+
+
+@keyframes tweenFlip {
+  0% {
+    transform: rotateY(0deg);
+  }
+  25% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(180deg);
+  }
+  75% {
+    transform: rotateY(360deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+
+/*absolute spinny*/
+
+.spinnyContainer {
+  pointer-events: none !important;
+  position: absolute;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  bottom: 0;
+  left: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.spinnyImage {
+  position: fixed;
+  top: -25vw;
+  right: -25vw;
+  width: 50vw;
+  height: auto;
+  animation: spinnySpin 4s linear infinite;
+  opacity: 50%;
+}
+
+@keyframes spinnySpin {
+  0% {
+    filter: hue-rotate(360deg) brightness(250%) invert(1);
+    rotate: 360deg;
+  }
+  100% {
+    filter: hue-rotate(0deg) brightness(250%) invert(1);
+    rotate: 0deg;
   }
 }
